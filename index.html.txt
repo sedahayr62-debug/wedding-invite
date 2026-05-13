@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Մկրտիչ & Ֆրիդա | Հրավեր</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Noto+Serif+Armenian:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --white: #ffffff;
+            --light-bg: #f9f6f2;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Noto Serif Armenian', serif;
+            scroll-behavior: smooth;
+            background-color: var(--white);
+        }
+
+        /* LANDING PAGE */
+        .landing-page {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://i.imgur.com/vYaUb3A.jpg') center/cover;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: var(--white); z-index: 1000;
+            transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1), opacity 1s ease;
+        }
+
+        .landing-page.fade-out {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+
+        .btn-open {
+            background: transparent; color: white; border: 1px solid rgba(255,255,255,0.6);
+            padding: 15px 35px; text-transform: uppercase; letter-spacing: 3px; 
+            cursor: pointer; transition: 0.3s; margin-top: 20px;
+        }
+        .btn-open:hover { background: white; color: black; }
+
+        /* HERO SECTION */
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://i.imgur.com/7focc7f.jpg') center/cover;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: white; text-align: center;
+        }
+
+        .countdown { display: flex; gap: 10px; margin-bottom: 30px; }
+        .timer-item {
+            width: 70px; height: 70px; border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background: rgba(0,0,0,0.2);
+        }
+        .timer-item span { font-size: 1.3em; font-weight: bold; }
+        .timer-item small { font-size: 0.7em; }
+
+        /* DETAILS */
+        .details-section { padding: 80px 20px; text-align: center; }
+        .rings-img { width: 180px; margin: 30px auto; display: block; opacity: 0.8; }
+
+        /* TIMELINE */
+        .timeline-section { background-color: var(--light-bg); padding: 80px 20px; text-align: center; }
+        .timeline-grid {
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); /* Չորս սյունակ աշխատասեղանի համար */
+            gap: 20px; max-width: 1200px; margin: 50px auto;
+        }
+        .timeline-item { padding: 15px; position: relative; }
+        .timeline-img { width: 70px; height: 70px; margin-bottom: 15px; object-fit: contain; }
+        .timeline-time { font-size: 1.6em; font-family: 'Playfair Display', serif; color: var(--gold); }
+        .timeline-label { font-weight: bold; margin-top: 5px; }
+        .timeline-address { color: #888; font-size: 0.9em; }
+
+        /* RSVP */
+        .rsvp-section { padding: 80px 20px; text-align: center; background: white; }
+        .btn-rsvp {
+            display: inline-block; padding: 15px 40px; background: var(--gold); color: white;
+            text-decoration: none; border-radius: 30px; font-weight: bold; margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+        }
+
+        /* Շարժական տարբերակ (Mobile) */
+        @media (max-width: 900px) {
+            .timeline-grid { grid-template-columns: 1fr; } /* Մեկ սյունակ հեռախոսի համար */
+            .countdown { transform: scale(0.9); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="landing" class="landing-page">
+        <div style="font-size: 1.2em; letter-spacing: 5px; margin-bottom: 10px;">06 . 07 . 2026</div>
+        <h1 style="font-family: 'Playfair Display', serif; font-size: 2.5em; text-align: center;">ՄԿՐՏԻՉ & ՖՐԻԴԱ</h1>
+        <button class="btn-open" onclick="startInvitation()">Բացել հրավիրատոմսը</button>
+    </div>
+
+    <div class="main-wrapper">
+        <section class="hero-section">
+            <div class="countdown">
+                <div class="timer-item"><span id="days">00</span><small>Օր</small></div>
+                <div class="timer-item"><span id="hours">00</span><small>Ժամ</small></div>
+                <div class="timer-item"><span id="mins">00</span><small>Րոպե</small></div>
+                <div class="timer-item"><span id="secs">00</span><small>Վրկ</small></div>
+            </div>
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 3em;">Մկրտիչ & Ֆրիդա</h2>
+            <p style="letter-spacing: 5px; font-size: 1.1em; opacity: 0.9;">ՄԵՆՔ ԱՄՈՒՍՆԱՆՈՒՄ ԵՆՔ</p>
+        </section>
+
+        <section class="details-section">
+            <p style="color: var(--gold); letter-spacing: 2px; font-weight: bold;">ՍԻՐԵԼԻ ՀԱՐԱԶԱՏՆԵՐ</p>
+            <p style="max-width: 600px; margin: 20px auto; font-size: 1.1em; color: #444; line-height: 1.6;">
+                Մեր կյանքի ամենակարևոր օրը ցանկանում ենք կիսել հենց Ձեզ հետ։ <br>
+                Ձեր ներկայությունը մեր տոնը կդարձնի կատարյալ։
+            </p>
+            <img src="https://templates.invito.am/Wedding/wedding19/public/images/ring.png?1" class="rings-img" alt="rings">
+        </section>
+
+        <section class="timeline-section">
+            <h3 style="letter-spacing: 4px; color: #333;">ՕՐՎԱ ԺԱՄԱՆԱԿԱՑՈՒՅՑԸ</h3>
+            <div class="timeline-grid">
+                <div class="timeline-item">
+                    <img src="https://templates.invito.am/Wedding/wedding19/public/images/groomHouse.png?1" class="timeline-img">
+                    <div class="timeline-time">11:00</div>
+                    <div class="timeline-label">Փեսայի Տուն</div>
+                    <div class="timeline-address">Պռոշյան</div>
+                </div>
+
+                <div class="timeline-item">
+                    <img src="https://templates.invito.am/Wedding/wedding19/public/images/brideHouse.png" class="timeline-img">
+                    <div class="timeline-time">12:00</div>
+                    <div class="timeline-label">Հարսի Տուն</div>
+                    <div class="timeline-address">Պռոշյան</div>
+                </div>
+
+                <div class="timeline-item">
+                    <img src="https://templates.invito.am/Wedding/wedding19/public/images/church.png" class="timeline-img">
+                    <div class="timeline-time">14:00</div>
+                    <div class="timeline-label">Պսակադրություն</div>
+                    <div class="timeline-address">Սաղմոսավանք</div>
+                </div>
+
+                <div class="timeline-item">
+                    <img src="https://templates.invito.am/Wedding/wedding19/public/images/Restaurant.png" class="timeline-img">
+                    <div class="timeline-time">17:30</div>
+                    <div class="timeline-label">Խնջույք</div>
+                    <div class="timeline-address">Vivaldi Hall</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="rsvp-section">
+            <h3>ՀԱՍՏԱՏԵՔ ՁԵՐ ՆԵՐԿԱՅՈՒԹՅՈՒՆԸ</h3>
+            <p style="color: #666;">Խնդրում ենք հաստատել մինչև հունիսի 20-ը</p>
+            <a href="https://wa.me/374000000?text=Ողջույն, սիրով հաստատում ենք մեր մասնակցությունը" class="btn-rsvp">
+                ՀԱՍՏԱՏԵԼ (WhatsApp)
+            </a>
+        </section>
+    </div>
+
+    <script>
+        function startInvitation() {
+            document.getElementById('landing').classList.add('fade-out');
+            document.body.style.overflow = 'auto';
+        }
+
+        const weddingDate = new Date("July 6, 2026 14:00:00").getTime();
+        
+        setInterval(function() {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+
+            if (diff > 0) {
+                document.getElementById("days").innerHTML = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerHTML = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("mins").innerHTML = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("secs").innerHTML = Math.floor((diff % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
